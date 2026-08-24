@@ -1,0 +1,33 @@
+name: Deploy to GitHub Pages
+
+# 저장소를 그대로 Pages 에 올린다. HTML 이 전부 생성물이라 빌드 단계가
+# 없어도 되지만, 그렇기 때문에 **커밋 전에 tools/build_all.py 와
+# tools/check_data.py 를 돌리는 것이 사람 몫**이다.
+on:
+  push:
+    branches: [main, 'claude/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4

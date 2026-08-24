@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>대분수의 덧셈 수학 워크시트 (A4 인쇄용)</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm 11mm; }
+  :root{
+    --ink:#1f2937; --sub:#6b7280; --line:#b9c7d6; --base:#8ba0b6;
+    --blue:#2f6fb0; --bluebg:#e8f0f9; --purplebg:#efeaf7; --rule:#d6dee7;
+    --fill:#f6c445; --fillln:#c99a12;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    color:var(--ink); background:#f3f4f6;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .num{ font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif; }
+
+  .toolbar{
+    position:sticky; top:0; z-index:50; background:#111827; color:#fff;
+    padding:10px 16px; display:flex; gap:12px; align-items:center; font-size:14px;
+  }
+  .toolbar b{ font-size:15px; }
+  .toolbar .sp{ flex:1; }
+  .toolbar button{
+    font:inherit; font-weight:700; cursor:pointer; background:#fbbf24;
+    color:#111827; border:0; padding:8px 16px; border-radius:8px;
+  }
+  .toolbar label{ display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .toolbar a.sitenav{ color:#fbbf24; font-weight:700; text-decoration:none; font-size:14px; }
+
+  .page{
+    width:210mm; height:297mm; padding:12mm 11mm; margin:16px auto;
+    background:#fff; box-shadow:0 2px 12px rgba(0,0,0,.15);
+    display:flex; flex-direction:column; overflow:hidden;
+  }
+  .body{ flex:1 1 auto; }
+
+  .head{
+    display:flex; align-items:flex-end; gap:8mm;
+    border-bottom:1mm solid var(--blue); padding-bottom:2.2mm; margin-bottom:4mm;
+  }
+  .head .tag{
+    background:var(--blue); color:#fff; font-weight:700; font-size:3.1mm;
+    padding:1mm 2.5mm; border-radius:1mm; letter-spacing:.3mm; white-space:nowrap;
+  }
+  .head h1{ margin:0; font-size:6.2mm; letter-spacing:-.2mm; }
+  .head h1 small{ font-size:3.4mm; color:var(--sub); font-weight:600; margin-left:2mm; }
+  .head .meta{ margin-left:auto; font-size:3.1mm; color:var(--sub); white-space:nowrap; }
+  .head .meta span{ display:inline-block; border-bottom:.3mm solid var(--rule); width:22mm; }
+
+
+  /* 분수는 반드시 위아래로 쌓아 보여 준다. 3/4 처럼 빗금으로 쓰면 아이가
+     분모·분자를 눈으로 구분하지 못한다 — 지금 배우는 게 그 구분이다.
+
+     inline-flex 로 만들면 안 된다. 렌더러가 이걸 줄 안에 못 앉히고 앞뒤로
+     줄바꿈을 넣어 버려서, 문장 중간에 분수가 하나 있을 때마다 한 문단이
+     석 줄로 늘어난다 — 그 늘어난 만큼이 A4 밖으로 밀려 사라졌다.
+     inline-block + 자식만 block. 이건 되돌리지 말 것. */
+  .fr{
+    display:inline-block; text-align:center; line-height:1.05;
+    vertical-align:middle; margin:0 .7mm;
+  }
+  .fr b{ display:block; font-weight:700; padding:0 .9mm; font-size:.88em; }
+  .fr i{
+    display:block; font-style:normal; font-weight:700; padding:0 .9mm;
+    font-size:.88em; border-top:.35mm solid currentColor; margin-top:.5mm;
+  }
+  .bx{
+    display:inline-block; width:8.4mm; height:5mm; border:.4mm solid var(--base);
+    border-radius:1mm; vertical-align:-1.1mm; margin:0 .7mm; background:#fcfdfe;
+  }
+  .fr .bx{ width:6.2mm; height:4mm; vertical-align:0; margin:0; }
+
+
+  /* ---------- 오늘 배울 것 ---------- */
+  .concept{
+    border:.4mm solid #cfdcea; border-left:1.6mm solid var(--blue);
+    background:#fafcff; border-radius:1.5mm; padding:3.2mm 4mm 3mm; margin-bottom:4.6mm;
+  }
+  .concept .plabel{ font-size:3.2mm; font-weight:800; color:var(--blue); margin-bottom:2.2mm; }
+  .concept ul{ margin:0; padding-left:5mm; }
+  .concept li{ font-size:3.45mm; line-height:1.55; margin-bottom:1mm; }
+  .concept .ex{
+    margin-top:2.6mm; background:#fff; border:.35mm dashed #bcd0e4;
+    border-radius:1.5mm; padding:2.4mm 3mm;
+  }
+  .concept .ex .t{ font-size:3.1mm; font-weight:800; color:#b45309; margin-bottom:1.2mm; }
+  .concept .ex .qq{ font-size:3.6mm; margin-bottom:1.4mm; }
+  .concept .ex .st{ font-size:3.4mm; color:#374151; line-height:1.55; }
+  .concept .ex .st i{ font-style:normal; color:var(--blue); font-weight:800; }
+  .concept .ex .aa{ font-size:3.9mm; font-weight:800; margin-top:1.2mm; }
+  .concept .ex .aa b{ color:#b45309; }
+
+  .q{ margin-bottom:3.0mm; }
+  .q > h2{ display:flex; align-items:center; gap:2.5mm; margin:0 0 2.6mm; font-size:4.2mm; }
+  .q > h2 .no{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:6.2mm; height:6.2mm; flex:0 0 6.2mm; background:var(--blue); color:#fff;
+    border-radius:1.4mm; font-size:3.7mm; font-weight:800;
+  }
+  .q > h2 .ko{ font-weight:800; }
+  .q > h2 .hint{ font-weight:600; font-size:3.1mm; color:var(--sub); }
+
+  /* ---------- ① 선 잇기 : 행 높이 고정이라야 좌우 점이 수평으로 맞는다 ---------- */
+  .match{ display:flex; gap:10mm; padding:0 3mm; }
+  .match .col{ flex:1; display:flex; flex-direction:column; gap:2.6mm; }
+  .match .row{ display:flex; align-items:center; gap:2.5mm; height:10.6mm; }
+  .match .col.right .row{ flex-direction:row-reverse; }
+  .chip{
+    flex:1; text-align:center; padding:1.4mm 2mm; border-radius:4.7mm; height:100%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:3.8mm; font-weight:700; line-height:1.2;
+  }
+  .chip.l{ background:var(--bluebg); border:.3mm solid #b9d0e8; font-size:4.6mm; }
+  .chip.r{ background:var(--purplebg); border:.3mm solid #cabfe3; }
+  .dot{ font-size:2.6mm; color:#94a3b8; flex:0 0 auto; }
+
+  /* ---------- ② 곱셈 준비운동 ---------- */
+  .warm{ display:grid; grid-template-columns:repeat(4,1fr); gap:3mm 4mm; padding:0 1mm; }
+  .warm .cell{
+    border:.4mm dashed #c7d2de; border-radius:2mm; padding:2.8mm 1.5mm 2.6mm; text-align:center;
+  }
+  .warm .ex{ font-size:5.4mm; font-weight:700; letter-spacing:.2mm; line-height:1; }
+  /* 답을 쓰는 줄. 4학년 연필 글씨가 들어가려면 4mm 는 떨어져 있어야 한다 */
+  .warm .sl{ margin-top:4mm; border-bottom:.45mm solid var(--base); height:.1mm; }
+  .timer{
+    text-align:center; font-size:3.2mm; font-weight:700; color:var(--blue);
+    background:#eef6ff; border:.4mm solid #bcd7f0; border-radius:1.5mm;
+    padding:1.4mm; margin-bottom:2.8mm;
+  }
+
+  /* ---------- ③ 그림에서 읽어내기 ---------- */
+  .figs{ display:flex; gap:4mm; flex-wrap:wrap; }
+  .fig{
+    flex:1 1 0; min-width:0; border:.4mm solid #d5dee8; border-radius:2mm;
+    padding:2.6mm 3mm 2.4mm; background:#fcfdff;
+  }
+  .fig .draw{ display:flex; justify-content:center; align-items:center; margin-bottom:2.2mm; }
+  .fig .ask{ font-size:3.5mm; line-height:1.45; font-weight:600; }
+  .fig .ans{
+    margin-top:2mm; display:flex; align-items:center; gap:2mm; font-size:3.2mm; color:var(--sub);
+  }
+  .fig .ans u{ text-decoration:none; flex:1; border-bottom:.45mm solid var(--base); height:5.6mm; }
+  /* 수직선처럼 가로로 긴 그림은 반 칸에 넣으면 눈금 숫자가 읽을 수 없게 작아진다 */
+  .fig.wide{ flex:0 0 100%; }
+
+  /* 분수막대 : 칸을 나눈 띠. 칠한 칸과 빈 칸의 경계가 분명해야 한다 */
+  .bar{ display:flex; border:.5mm solid var(--ink); border-radius:1mm; overflow:hidden; width:100%; }
+  .bar span{ flex:1; height:11mm; border-right:.35mm solid var(--ink); }
+  /* 띠를 두 줄로 쌓는 그림은 한 줄짜리만큼 높을 필요가 없다. 11mm 씩
+     쌓으면 설명까지 합쳐 30mm 를 넘고, 그만큼 2쪽이 밀려난다. */
+  .bar.slim span{ height:8mm; }
+  .bar span:last-child{ border-right:0; }
+  .bar span.on{ background:var(--fill); }
+  .barwrap{ width:100%; }
+  .barcap{ text-align:center; font-size:2.9mm; color:var(--sub); margin-top:1.2mm; font-weight:700; }
+
+  /* 배열(곱셈의 뜻) : 점을 줄 맞춰 늘어놓는다 */
+  .arr{ display:inline-grid; gap:1.6mm; }
+  .arr i{
+    display:block; width:3.2mm; height:3.2mm; border-radius:50%;
+    background:var(--blue); font-style:normal;
+  }
+
+  table.tbl{ border-collapse:collapse; width:100%; font-size:3.4mm; }
+  table.tbl th, table.tbl td{
+    border:.35mm solid #b9c7d6; padding:1.6mm 1mm; text-align:center;
+  }
+  table.tbl th{ background:var(--bluebg); font-weight:800; }
+  table.tbl td.blank{ background:#fffbeb; font-weight:800; color:#b45309; }
+
+  /* ---------- ④ O/X ---------- */
+  .tf li{ margin-bottom:2.1mm; font-size:4mm; }
+  .tf .r{ display:flex; align-items:center; gap:3mm; }
+  .tf .gl{ font-size:2.9mm; color:var(--sub); font-weight:600; }
+  .tf .box{ margin-left:auto; display:flex; gap:2mm; flex:0 0 auto; }
+  .tf .box i{
+    font-style:normal; width:7.4mm; height:7.4mm; border:.4mm solid #9aa8b6;
+    border-radius:1.5mm; display:inline-flex; align-items:center; justify-content:center;
+    font-size:3.8mm; font-weight:800; color:#9aa8b6;
+  }
+  ol{ margin:0; padding-left:7mm; }
+  ol li::marker{ font-weight:700; color:var(--blue); }
+
+  /* ---------- ⑤ 빈칸 있는 식 ---------- */
+  .eq li{ margin-bottom:2.1mm; font-size:4.4mm; font-weight:700; }
+  .eq .ko{ font-size:3mm; color:var(--sub); font-weight:600; margin-left:3mm; }
+
+  /* ---------- ⑥ 서술형 ---------- */
+  .word .ask{ font-size:3.9mm; line-height:1.55; margin-bottom:2mm; }
+  .word .pad{
+    border:.4mm dashed #c7d2de; border-radius:2mm; background:#fcfdff;
+    height:19mm; position:relative; margin-bottom:2.2mm;
+  }
+  .word .pad .lb{
+    position:absolute; top:1.4mm; left:2.4mm; font-size:2.9mm; color:#9aa8b6; font-weight:700;
+  }
+  .word .fin{ display:flex; align-items:center; gap:2.5mm; font-size:3.8mm; font-weight:700; }
+  .word .fin u{ text-decoration:none; flex:1; border-bottom:.5mm solid var(--base); height:6mm; }
+
+  .foot{
+    flex:0 0 auto; display:flex; align-items:center; gap:3mm;
+    border-top:.3mm solid var(--rule); padding-top:2mm; font-size:3mm; color:var(--sub);
+  }
+  .foot .stars{ margin-left:auto; font-size:4.5mm; letter-spacing:1mm; color:#d1d5db; }
+
+  /* ---------- 정답지 ---------- */
+  .answer{ background:#fffdf5; }
+  .answer .head{ border-bottom-color:#d97706; }
+  .answer .head .tag{ background:#d97706; }
+  .answer .q > h2 .no{ background:#d97706; }
+  /* 정답지는 세 쪽 중 가장 빽빽하다. 부모용 노트를 덜어내는 대신 서식을
+     조여서 담는다 — 노트가 이 자료에서 가장 값진 부분이기 때문이다.
+     여기 숫자를 키우면 바로 3쪽이 넘치니 --check 없이 만지지 말 것. */
+  .answer .q{ margin-bottom:2.4mm; }
+  .answer .q > h2{ margin-bottom:1.2mm; font-size:3.6mm; }
+  .answer .q > h2 .no{ width:5.4mm; height:5.4mm; flex:0 0 5.4mm; font-size:3.3mm; }
+  .akey{ font-size:2.8mm; line-height:1.5; }
+  .akey b{ color:#b45309; }
+  .akey .note{ color:#6b7280; }
+  .tips{ margin-top:2mm; background:#eef6ff; border:.4mm solid #bcd7f0; border-radius:2mm; padding:2.6mm 3mm; }
+  .tips h3{ margin:0 0 1.6mm; font-size:3.5mm; color:var(--blue); }
+  .tips ol{ padding-left:5.5mm; }
+  .tips li{ font-size:2.8mm; line-height:1.5; }
+  .tips .warn{ margin:1.8mm 0 0; font-size:2.8mm; color:#9a3412; line-height:1.5; }
+
+  @media print{
+    body{ background:#fff; }
+    .toolbar{ display:none !important; }
+    .page{ margin:0; box-shadow:none; width:auto; height:273mm; padding:0; }
+    .page + .page{ page-break-before:always; }
+    body.hideAnswer .answer{ display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="toolbar"><b>대분수의 덧셈 워크시트</b><span style="color:#9ca3af">A4 · 문제 2장 + 정답 1장</span><a class="sitenav" href="../index.html">← 지도</a><a class="sitenav" href="../learn/unit13.html">📖 배우기</a><span class="sp"></span><label><input type="checkbox" id="hideAns"> 정답지 빼고 인쇄</label><button onclick="window.print()">🖨 인쇄하기</button></div><section class="page"><div class="head"><span class="tag">수학 워크시트 1</span><h1>대분수의 덧셈 <small>받아올림이 있는</small></h1><div class="meta">이름 <span></span> &nbsp; 날짜 <span></span></div></div><div class="body"><div class="concept"><div class="plabel">📌 오늘 배울 것 — 소리 내어 한 번 읽어요</div><ul><li>자연수는 자연수끼리, 분수는 분수끼리 더해요.</li><li>분수끼리 더한 값이 1을 넘으면 1을 자연수 쪽으로 올려요. 받아올림이에요.</li><li>올릴 때 분모는 건드리지 않아요. 분자에서 분모만큼을 덜어 자연수 1로 보내는 거예요.</li></ul><div class="ex"><div class="t">이렇게 풀어요</div><div class="qq">1 <span class="fr"><b>3</b><i>5</i></span> + 2 <span class="fr"><b>4</b><i>5</i></span> 는 얼마일까요?</div><div class="st"><i>1.</i> 자연수끼리 — 1 + 2 = 3<br><i>2.</i> 분수끼리 — <span class="fr"><b>3</b><i>5</i></span> + <span class="fr"><b>4</b><i>5</i></span> = <span class="fr"><b>7</b><i>5</i></span><br><i>3.</i> <span class="fr"><b>7</b><i>5</i></span> 는 1 <span class="fr"><b>2</b><i>5</i></span> 니까 1을 자연수로 올려요 — 3 + 1 = 4, 남은 분수는 <span class="fr"><b>2</b><i>5</i></span></div><div class="aa">답 <b>4 <span class="fr"><b>2</b><i>5</i></span></b></div></div></div><div class="q"><h2><span class="no">1</span><span class="ko">선으로 이으세요.</span><span class="hint">왼쪽이 무슨 뜻인지 오른쪽에서 찾아요</span></h2><div class="match"><div class="col left"><div class="row"><span class="chip l num">1 <span class="fr"><b>1</b><i>5</i></span> + 1 <span class="fr"><b>2</b><i>5</i></span></span><span class="dot">●</span></div><div class="row"><span class="chip l num">1 <span class="fr"><b>3</b><i>5</i></span> + 1 <span class="fr"><b>4</b><i>5</i></span></span><span class="dot">●</span></div><div class="row"><span class="chip l num">2 <span class="fr"><b>2</b><i>6</i></span> + 1 <span class="fr"><b>3</b><i>6</i></span></span><span class="dot">●</span></div><div class="row"><span class="chip l num">2 <span class="fr"><b>4</b><i>6</i></span> + 1 <span class="fr"><b>3</b><i>6</i></span></span><span class="dot">●</span></div><div class="row"><span class="chip l num">1 <span class="fr"><b>1</b><i>4</i></span> + 2 <span class="fr"><b>3</b><i>4</i></span></span><span class="dot">●</span></div></div><div class="col right"><div class="row"><span class="chip r">4 <span class="fr"><b>1</b><i>6</i></span></span><span class="dot">●</span></div><div class="row"><span class="chip r">4</span><span class="dot">●</span></div><div class="row"><span class="chip r">2 <span class="fr"><b>3</b><i>5</i></span></span><span class="dot">●</span></div><div class="row"><span class="chip r">3 <span class="fr"><b>5</b><i>6</i></span></span><span class="dot">●</span></div><div class="row"><span class="chip r">3 <span class="fr"><b>2</b><i>5</i></span></span><span class="dot">●</span></div></div></div></div><div class="q"><h2><span class="no">2</span><span class="ko">곱셈 준비운동</span><span class="hint">매일 하는 자리 — 시간을 재 보세요</span></h2><div class="timer">매일 같은 자리에 있습니다 — 분수를 배우는 날에도 곱셈은 계속해요</div><div class="warm"><div class="cell"><div class="ex num">8 × 6 =</div><div class="sl"></div></div><div class="cell"><div class="ex num">7 × 9 =</div><div class="sl"></div></div><div class="cell"><div class="ex num">46 × 3 =</div><div class="sl"></div></div><div class="cell"><div class="ex num">29 × 4 =</div><div class="sl"></div></div><div class="cell"><div class="ex num">90 × 80 =</div><div class="sl"></div></div><div class="cell"><div class="ex num">15 × 15 =</div><div class="sl"></div></div><div class="cell"><div class="ex num">214 × 3 =</div><div class="sl"></div></div><div class="cell"><div class="ex num">5 × 12 =</div><div class="sl"></div></div></div></div></div><div class="foot"><span>대분수의 덧셈 · 1쪽</span><span class="stars">☆ ☆ ☆ ☆ ☆</span></div></section><section class="page"><div class="head"><span class="tag">수학 워크시트 2</span><h1>대분수의 덧셈 <small>받아올림이 있는</small></h1><div class="meta">이름 <span></span> &nbsp; 날짜 <span></span></div></div><div class="body"><div class="q"><h2><span class="no">3</span><span class="ko">그림을 보고 답하세요.</span></h2><div class="figs"><div class="fig"><div class="draw"><div class="barwrap"><div class="bar slim" style="margin-bottom:1mm"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span></div><div class="barcap" style="margin:0 0 2.2mm"><span class="fr"><b>3</b><i>4</i></span></div><div class="bar slim" style="margin-bottom:1mm"><span class="on"></span><span class="on"></span><span class="on"></span><span class=""></span></div><div class="barcap" style="margin:0 0 2.2mm"><span class="fr"><b>3</b><i>4</i></span></div></div></div><div class="ask">두 분수를 더하면 얼마인가요? 가분수와 대분수로 각각 쓰세요.</div><div class="ans"><u></u></div></div><div class="fig"><div class="draw"><svg viewBox="0 0 260 58" width="100%" height="18mm" preserveAspectRatio="xMidYMid meet" role="img"><line x1="10" y1="34.0" x2="250.0" y2="34.0" stroke="#1f2937" stroke-width="1.6"/><line x1="12.0" y1="25.0" x2="12.0" y2="43.0" stroke="#1f2937" stroke-width="1.4"/><text x="12.0" y="54.0" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="700">0</text><line x1="31.7" y1="29.0" x2="31.7" y2="39.0" stroke="#1f2937" stroke-width="0.9"/><line x1="51.3" y1="29.0" x2="51.3" y2="39.0" stroke="#1f2937" stroke-width="0.9"/><line x1="71.0" y1="29.0" x2="71.0" y2="39.0" stroke="#1f2937" stroke-width="0.9"/><line x1="90.7" y1="25.0" x2="90.7" y2="43.0" stroke="#1f2937" stroke-width="1.4"/><text x="90.7" y="54.0" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="700">1</text><line x1="110.3" y1="29.0" x2="110.3" y2="39.0" stroke="#1f2937" stroke-width="0.9"/><line x1="130.0" y1="29.0" x2="130.0" y2="39.0" stroke="#1f2937" stroke-width="0.9"/><line x1="149.7" y1="29.0" x2="149.7" y2="39.0" stroke="#1f2937" stroke-width="0.9"/><line x1="169.3" y1="25.0" x2="169.3" y2="43.0" stroke="#1f2937" stroke-width="1.4"/><text x="169.3" y="54.0" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="700">2</text><line x1="189.0" y1="29.0" x2="189.0" y2="39.0" stroke="#1f2937" stroke-width="0.9"/><line x1="208.7" y1="29.0" x2="208.7" y2="39.0" stroke="#1f2937" stroke-width="0.9"/><line x1="228.3" y1="29.0" x2="228.3" y2="39.0" stroke="#1f2937" stroke-width="0.9"/><line x1="248.0" y1="25.0" x2="248.0" y2="43.0" stroke="#1f2937" stroke-width="1.4"/><text x="248.0" y="54.0" font-size="11" text-anchor="middle" fill="#1f2937" font-weight="700">3</text><path d="M189.0,22.0 l-4.5,-8 l9,0 Z" fill="#e0384f"/><text x="189.0" y="11.0" font-size="12" text-anchor="middle" fill="#e0384f" font-weight="700">?</text></svg></div><div class="ask">화살표가 가리키는 수를 대분수로 쓰세요.</div><div class="ans"><u></u></div></div></div></div><div class="q"><h2><span class="no">4</span><span class="ko">맞으면 O, 틀리면 X 하세요.</span></h2><ol class="tf"><li><span class="r"><span>대분수의 덧셈은 자연수는 자연수끼리, 분수는 분수끼리 더합니다.</span><span class="box"><i>O</i><i>X</i></span></span></li><li><span class="r"><span>1 <span class="fr"><b>3</b><i>5</i></span> + 2 <span class="fr"><b>4</b><i>5</i></span> = 3 <span class="fr"><b>7</b><i>5</i></span> 이고, 이대로 답을 써도 됩니다.</span><span class="box"><i>O</i><i>X</i></span></span></li><li><span class="r"><span>분수 부분을 더해 1이 넘으면 1을 자연수 쪽으로 올립니다.</span><span class="box"><i>O</i><i>X</i></span></span></li><li><span class="r"><span>1 <span class="fr"><b>1</b><i>4</i></span> + 2 <span class="fr"><b>3</b><i>4</i></span> = 4 입니다.</span><span class="box"><i>O</i><i>X</i></span></span></li><li><span class="r"><span>대분수를 더할 때 분모도 함께 더합니다.</span><span class="box"><i>O</i><i>X</i></span></span></li></ol></div><div class="q"><h2><span class="no">5</span><span class="ko">빈칸을 채워 식을 완성하세요.</span></h2><ol class="eq"><li><span class="num">1 <span class="fr"><b>2</b><i>5</i></span> + 2 <span class="fr"><b>1</b><i>5</i></span> = <span class="bx"></span> <span class="fr"><b>3</b><i>5</i></span></span><span class="ko">받아올림 없이</span></li><li><span class="num">1 <span class="fr"><b>3</b><i>5</i></span> + 1 <span class="fr"><b>4</b><i>5</i></span> = 3 <span class="fr"><b><span class="bx"></span></b><i>5</i></span></span><span class="ko">7/5 에서 1을 올리면</span></li><li><span class="num">2 <span class="fr"><b>3</b><i>6</i></span> + 1 <span class="fr"><b>4</b><i>6</i></span> = <span class="bx"></span> <span class="fr"><b>1</b><i>6</i></span></span><span class="ko">7/6 에서 1을 올리면</span></li><li><span class="num">1 <span class="fr"><b>1</b><i>4</i></span> + 2 <span class="fr"><b>3</b><i>4</i></span> = <span class="bx"></span></span><span class="ko">분수 부분이 안 남아요</span></li></ol></div><div class="q"><h2><span class="no">6</span><span class="ko">풀이를 쓰고 답을 구하세요.</span><span class="hint">식을 먼저 쓰면 반은 맞은 거예요</span></h2><div class="word"><div class="ask">물을 어제 1 <span class="fr"><b>3</b><i>8</i></span> L, 오늘 2 <span class="fr"><b>6</b><i>8</i></span> L 마셨어요. 이틀 동안 마신 물은 모두 몇 L 일까요?</div><div class="pad"><span class="lb">풀이를 여기에 쓰세요</span></div><div class="fin"><span>답</span><u></u></div></div></div></div><div class="foot"><span>대분수의 덧셈 · 2쪽</span><span class="stars">☆ ☆ ☆ ☆ ☆</span></div></section><section class="page answer"><div class="head"><span class="tag">Answer Key · 부모용</span><h1>대분수의 덧셈 <small>정답 &amp; 지도 노트</small></h1></div><div class="body"><div class="q"><h2><span class="no">1</span><span class="ko">개념 연결</span></h2><div class="akey">1 <span class="fr"><b>1</b><i>5</i></span> + 1 <span class="fr"><b>2</b><i>5</i></span> → 2 <span class="fr"><b>3</b><i>5</i></span> &nbsp;·&nbsp; 1 <span class="fr"><b>3</b><i>5</i></span> + 1 <span class="fr"><b>4</b><i>5</i></span> → 3 <span class="fr"><b>2</b><i>5</i></span> &nbsp;·&nbsp; 2 <span class="fr"><b>2</b><i>6</i></span> + 1 <span class="fr"><b>3</b><i>6</i></span> → 3 <span class="fr"><b>5</b><i>6</i></span> &nbsp;·&nbsp; 2 <span class="fr"><b>4</b><i>6</i></span> + 1 <span class="fr"><b>3</b><i>6</i></span> → 4 <span class="fr"><b>1</b><i>6</i></span> &nbsp;·&nbsp; 1 <span class="fr"><b>1</b><i>4</i></span> + 2 <span class="fr"><b>3</b><i>4</i></span> → 4<br><span class="note">다섯 개 중 <b>받아올림이 있는 것은 2번·4번·5번</b>입니다. 1번·3번은 그냥 더하면 돼요. 아이가 다 풀고 나면 "어느 게 1을 올려야 했어?" 하고 물어 주세요 — 구분하는 게 오늘의 공부입니다.</span></div></div><div class="q"><h2><span class="no">2</span><span class="ko">곱셈 준비운동</span></h2><div class="akey">8 × 6 = <b>48</b> &nbsp;·&nbsp; 7 × 9 = <b>63</b> &nbsp;·&nbsp; 46 × 3 = <b>138</b> &nbsp;·&nbsp; 29 × 4 = <b>116</b> &nbsp;·&nbsp; 90 × 80 = <b>7200</b> &nbsp;·&nbsp; 15 × 15 = <b>225</b> &nbsp;·&nbsp; 214 × 3 = <b>642</b> &nbsp;·&nbsp; 5 × 12 = <b>60</b><br><span class="note">15 × 15 = 225 는 외워 두면 두고두고 쓰입니다. 못 하면 3권 방식으로 — 15 × 5 = 75, 15 × 10 = 150, 더해서 225.</span></div></div><div class="q"><h2><span class="no">3</span><span class="ko">그림에서 읽어내기</span></h2><div class="akey">1. <b><span class="fr"><b>6</b><i>4</i></span> · 1 <span class="fr"><b>2</b><i>4</i></span></b> &nbsp;&nbsp; 2. <b>2 <span class="fr"><b>1</b><i>4</i></span></b><br><span class="note">왼쪽은 <b>3/4 짜리 띠 두 개</b>입니다. 칸을 세면 6칸인데 한 띠가 4칸이니 한 띠를 다 채우고 2칸이 남아요. 그게 1 2/4 입니다. 오른쪽 수직선에서 2 1/4 을 짚어 보게 하면 대분수가 수직선 어디에 앉는지가 보입니다.</span></div></div><div class="q"><h2><span class="no">4</span><span class="ko">O / X</span></h2><div class="akey">1. <b>O</b> — 그게 오늘의 규칙이에요. 맞아요.<br>2. <b>X</b> — 3 <span class="fr"><b>7</b><i>5</i></span> 는 분수 부분이 1보다 커서 대분수가 아니에요. <span class="fr"><b>7</b><i>5</i></span> = 1 <span class="fr"><b>2</b><i>5</i></span> 니까 1을 올려 4 <span class="fr"><b>2</b><i>5</i></span> 로 씁니다.<br>3. <b>O</b> — 그게 받아올림이에요. 맞아요.<br>4. <b>O</b> — 자연수끼리 3, 분수끼리 <span class="fr"><b>4</b><i>4</i></span> = 1. 3 + 1 = 4. 분수 부분이 남지 않아요.<br>5. <b>X</b> — 분모는 그대로예요. 11권에서 배운 그대로입니다.<br><span class="note"><b>2번이 오늘의 핵심</b>입니다. 3 7/5 라고 쓰고 멈추는 아이가 아주 많습니다. 계산은 다 맞은 거예요 — 틀렸다고 하지 말고 "7/5 는 1보다 커? 작아?" 하고 물어 주세요. 스스로 마무리합니다.</span></div></div><div class="q"><h2><span class="no">5</span><span class="ko">빈칸 채워 식 완성하기</span></h2><div class="akey">1. 1 <span class="fr"><b>2</b><i>5</i></span> + 2 <span class="fr"><b>1</b><i>5</i></span> = <b>3</b> <span class="fr"><b>3</b><i>5</i></span><br>2. 1 <span class="fr"><b>3</b><i>5</i></span> + 1 <span class="fr"><b>4</b><i>5</i></span> = 3 <span class="fr"><b><b>2</b></b><i>5</i></span><br>3. 2 <span class="fr"><b>3</b><i>6</i></span> + 1 <span class="fr"><b>4</b><i>6</i></span> = <b>4</b> <span class="fr"><b>1</b><i>6</i></span><br>4. 1 <span class="fr"><b>1</b><i>4</i></span> + 2 <span class="fr"><b>3</b><i>4</i></span> = <b>4</b><br><span class="note">1번은 받아올림이 없고 2·3번은 있습니다. <b>1번을 먼저 두어 안심시킨 뒤</b> 2번으로 넘어가게 만든 순서예요. 4번은 분수 부분이 통째로 사라지는 특별한 경우입니다.</span></div></div><div class="q"><h2><span class="no">6</span><span class="ko">서술형</span></h2><div class="akey">1. <b>4 <span class="fr"><b>1</b><i>8</i></span> L</b><br><span class="note">자연수끼리 — 1 + 2 = 3 → 분수끼리 — <span class="fr"><b>3</b><i>8</i></span> + <span class="fr"><b>6</b><i>8</i></span> = <span class="fr"><b>9</b><i>8</i></span> → <span class="fr"><b>9</b><i>8</i></span> 은 1 <span class="fr"><b>1</b><i>8</i></span> 이니 1을 올려 3 + 1 = 4, 남은 분수는 <span class="fr"><b>1</b><i>8</i></span></span><br><span class="note">답을 3 9/8 이라고 썼다면 <b>거의 다 맞은 것</b>입니다. 받아올림 한 번만 남았어요. "9/8 은 1보다 크지?" 한 마디면 됩니다.</span></div></div><div class="tips"><h3>20분 진행 순서</h3><ol><li><b>0~3분</b> ②번 곱셈 준비운동만 먼저. 시계를 보고 재 주세요 — 오늘 몇 초 걸렸는지 적어 두면 다음 날 비교가 됩니다</li><li><b>3~6분</b> 1쪽 맨 위 「오늘 배울 것」을 아이가 소리 내어 읽기. 부모는 듣기만</li><li><b>6~16분</b> ①③④⑤ 순서대로 연필로 풀기</li><li><b>16~19분</b> ⑥번 서술형 — 답보다 <b>풀이 칸</b>을 먼저 봐 주세요</li><li><b>19~20분</b> 별점 색칠 + "오늘 뭐가 제일 헷갈렸어?" 한 마디</li></ol><p class="warn">※ <b>②번 곱셈은 틀려도 지우지 마세요.</b> 틀린 자리가 어디인지(구구단인지, 올림인지, 0의 개수인지) 보이는 게 더 중요합니다. 옆에 다시 쓰게 하고 원래 것은 남겨 두세요.</p></div></div><div class="foot"><span>대분수의 덧셈 · 정답 &amp; 지도 노트</span></div></section><script>var cb=document.getElementById('hideAns');if(cb){cb.addEventListener('change',function(e){document.body.classList.toggle('hideAnswer',e.target.checked);});}</script>
+</body>
+</html>

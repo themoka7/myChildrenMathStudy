@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>분수 마스터 도전 · 분수 마스터 15권</title>
+<style>
+  /* 분수는 반드시 위아래로 쌓아 보여 준다. 3/4 처럼 빗금으로 쓰면 아이가
+     분모·분자를 눈으로 구분하지 못한다 — 지금 배우는 게 그 구분이다.
+
+     inline-flex 로 만들면 안 된다. 렌더러가 이걸 줄 안에 못 앉히고 앞뒤로
+     줄바꿈을 넣어 버려서, 문장 중간에 분수가 하나 있을 때마다 한 문단이
+     석 줄로 늘어난다 — 그 늘어난 만큼이 A4 밖으로 밀려 사라졌다.
+     inline-block + 자식만 block. 이건 되돌리지 말 것. */
+  .fr{
+    display:inline-block; text-align:center; line-height:1.05;
+    vertical-align:middle; margin:0 .7mm;
+  }
+  .fr b{ display:block; font-weight:700; padding:0 .9mm; font-size:.88em; }
+  .fr i{
+    display:block; font-style:normal; font-weight:700; padding:0 .9mm;
+    font-size:.88em; border-top:.35mm solid currentColor; margin-top:.5mm;
+  }
+  .bx{
+    display:inline-block; width:8.4mm; height:5mm; border:.4mm solid var(--base);
+    border-radius:1mm; vertical-align:-1.1mm; margin:0 .7mm; background:#fcfdfe;
+  }
+  .fr .bx{ width:6.2mm; height:4mm; vertical-align:0; margin:0; }
+
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap');
+:root{
+  --paper:#E8F0F7; --grid:#D8E5F0; --ink:#2A3F55; --sub:#6B8299;
+  --stamp:#E0384F; --gold:#F2B632; --card:#FFFFFF; --line:#B9CDDD;
+  --leaf:#2F8F6B; --leaf-soft:#DEF0E8; --sky:#3F7FA8; --sky-soft:#E4EFF7;
+  --fill:#F6C445;
+  --shadow:0 3px 0 rgba(42,63,85,.13);
+  --f-display:'Jua','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --f-hand:'Gaegu','Malgun Gothic',cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--f-display);color:var(--ink);
+  background:
+    linear-gradient(var(--grid) 1px,transparent 1px) 0 0/26px 26px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/26px 26px,
+    var(--paper);
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 60px}
+
+/* 화면에서는 분수 가로선이 mm 단위로는 너무 얇게 나온다 (인쇄용 값이라).
+   화면용으로만 덧칠한다 — FRACTION_CSS 원본은 건드리지 않는다. */
+.fr i{border-top-width:2px}
+.fr b,.fr i{padding:0 3px}
+
+/* ---------- 툴바 ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(232,240,247,.94);border-bottom:1px solid var(--line);
+  display:flex;gap:8px;align-items:center;padding:9px 16px;flex-wrap:wrap;
+}
+.btn{
+  font-family:var(--f-display);font-size:15px;cursor:pointer;
+  background:var(--card);color:var(--ink);border:2.5px solid var(--ink);
+  border-radius:11px;padding:6px 13px;box-shadow:0 3px 0 rgba(42,63,85,.16);
+  text-decoration:none;display:inline-flex;align-items:center;gap:5px;
+}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(42,63,85,.16)}
+.btn.go{background:var(--gold)}
+.btn.stamp{background:var(--stamp);color:#fff;border-color:var(--stamp)}
+.toolbar .sp{flex:1}
+
+/* ---------- 머리 ---------- */
+header{text-align:center;padding:24px 0 6px}
+header .no{
+  display:inline-block;background:var(--stamp);color:#fff;font-size:14px;
+  padding:3px 12px;border-radius:99px;letter-spacing:.5px;
+}
+header h1{margin:10px 0 4px;font-size:clamp(25px,6vw,36px);letter-spacing:-.5px;
+  text-shadow:2px 2px 0 #fff,4px 4px 0 var(--line)}
+header p{margin:0;font-family:var(--f-hand);font-size:19px;color:var(--sub)}
+
+/* ---------- 구역 ---------- */
+section{
+  background:var(--card);border:2.5px solid var(--line);border-radius:18px;
+  padding:18px 20px 20px;margin-top:18px;box-shadow:var(--shadow);
+}
+section > h2{
+  margin:0 0 12px;font-size:20px;display:flex;align-items:center;gap:8px;
+}
+section > h2 .ic{font-size:22px}
+section > h2 small{font-family:var(--f-hand);font-size:16px;color:var(--sub);font-weight:400}
+.lead{margin:0 0 14px;font-family:var(--f-hand);font-size:17px;color:var(--sub)}
+
+/* 오늘 배울 것 */
+ul.pts{margin:0;padding-left:20px}
+ul.pts li{font-size:17px;line-height:1.7;margin-bottom:7px}
+
+/* ---------- 곱셈 준비운동 ---------- */
+.timerbar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--sky-soft);border:2px solid #C6DDEC;border-radius:13px;
+  padding:9px 13px;margin-bottom:13px;
+}
+.clock{font-size:26px;min-width:76px;text-align:center;color:var(--sky)}
+.timerbar .note{font-family:var(--f-hand);font-size:16px;color:var(--sub);flex:1;min-width:150px}
+.warm{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:10px}
+.wcell{
+  border:2.5px dashed var(--line);border-radius:13px;padding:11px 6px 9px;
+  text-align:center;cursor:pointer;background:#fff;
+}
+.wcell .ex{font-size:21px;white-space:nowrap}
+.wcell .av{font-size:20px;color:var(--stamp);margin-top:6px;min-height:26px}
+.wcell .av.hide{color:var(--line)}
+.wcell.on{border-style:solid;border-color:var(--stamp);background:#FDF0F2}
+
+/* ---------- 같이 풀어 보기 ---------- */
+.ex{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:13px;background:#FBFDFF}
+.ex .q{font-size:18px;line-height:1.6;margin-bottom:11px}
+.ex ol{margin:0;padding-left:22px}
+.ex ol li{font-size:17px;line-height:1.65;margin-bottom:6px}
+.ex ol li.hidden{display:none}
+.ex .ans{
+  margin-top:11px;font-size:20px;background:var(--leaf-soft);
+  border:2px solid #BFDFD1;border-radius:11px;padding:9px 13px;
+}
+.ex .ans.hidden{display:none}
+
+/* ---------- 직접 해 보기 ---------- */
+.play{text-align:center}
+.steppers{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.steppers .lb{font-family:var(--f-hand);font-size:17px;color:var(--sub)}
+.step{
+  font-family:var(--f-display);font-size:20px;width:38px;height:38px;cursor:pointer;
+  background:var(--card);border:2.5px solid var(--ink);border-radius:11px;
+  box-shadow:0 3px 0 rgba(42,63,85,.16);
+}
+.step:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(42,63,85,.16)}
+.pbar{display:flex;border:3px solid var(--ink);border-radius:8px;overflow:hidden;margin:0 auto 12px;max-width:520px}
+.pbar span{flex:1;height:62px;border-right:2px solid var(--ink);cursor:pointer;background:#fff}
+.pbar span:last-child{border-right:0}
+.pbar span.on{background:var(--fill)}
+.readout{font-size:24px;margin-bottom:6px}
+.readout .fr b,.readout .fr i{font-size:.9em}
+.hintline{font-family:var(--f-hand);font-size:17px;color:var(--sub);min-height:24px}
+.target{
+  display:inline-block;background:var(--sky-soft);border:2px solid #C6DDEC;
+  border-radius:11px;padding:7px 14px;font-size:18px;margin-bottom:12px;
+}
+.parr{display:inline-grid;gap:7px;margin-bottom:12px}
+.parr i{display:block;width:15px;height:15px;border-radius:50%;background:var(--sky)}
+
+/* ---------- 퀴즈 ---------- */
+.qz .item{border-top:2px dashed var(--line);padding-top:14px;margin-top:14px}
+.qz .item:first-child{border-top:0;padding-top:0;margin-top:0}
+.qz .ask{font-size:18px;line-height:1.6;margin-bottom:10px}
+.qz .ask b{color:var(--stamp)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  font-family:var(--f-display);font-size:17px;text-align:left;cursor:pointer;
+  background:#fff;border:2.5px solid var(--line);border-radius:12px;padding:10px 14px;
+}
+.opt.ok{background:var(--leaf-soft);border-color:var(--leaf)}
+.opt.no{background:#FDE8EC;border-color:var(--stamp)}
+.opt[disabled]{cursor:default}
+.why{
+  margin-top:9px;font-size:16px;line-height:1.6;background:#FFFBEB;
+  border:2px solid #F1DFA8;border-radius:11px;padding:10px 13px;
+}
+.why.hidden{display:none}
+.score{
+  margin-top:16px;text-align:center;font-size:21px;background:var(--sky-soft);
+  border:2.5px solid #C6DDEC;border-radius:14px;padding:14px;
+}
+.score.hidden{display:none}
+.score .big{font-size:30px;color:var(--stamp)}
+
+/* ---------- 마무리 ---------- */
+.close{background:var(--leaf-soft);border-color:#BFDFD1;text-align:center}
+.close p{font-size:18px;line-height:1.7;margin:0 0 14px}
+
+@media (max-width:520px){
+  section{padding:15px 14px 17px;border-radius:14px}
+  .pbar span{height:52px}
+  ul.pts li,.ex ol li{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <a class="btn" href="../index.html">← 지도</a>
+  <span class="sp"></span>
+  <a class="btn go" href="../print/unit15.html">🖨 A4 문제지</a>
+</div>
+
+<div class="wrap">
+<header>
+  <span class="no">15권</span>
+  <h1>분수 마스터 도전</h1>
+  <p>지금까지 배운 것 전부</p>
+</header>
+
+<section>
+  <h2><span class="ic">📌</span>오늘 배울 것 <small>소리 내어 한 번 읽어요</small></h2>
+  <ul class="pts"><li>오늘은 새로 배우는 게 없어요. 1권부터 14권까지 한 것을 섞어 놓았어요.</li><li>분모가 같으면 분자끼리만 더하고 빼요. 분모는 끝까지 그대로예요.</li><li>대분수 → 가분수는 자연수 × 분모 + 분자. 가분수 → 대분수는 분자 ÷ 분모.</li><li>더해서 1을 넘으면 올리고, 빼려는데 모자라면 빌려 와요.</li></ul>
+</section>
+
+<section>
+  <h2><span class="ic">⏱</span>곱셈 준비운동 <small>매일 하는 자리</small></h2>
+  <div class="timerbar"><span class="clock" id="clock">0.0초</span><button class="btn go" type="button" id="tstart">시작</button><button class="btn" type="button" id="tstop">멈춤</button><span class="note">여덟 문제를 마음속으로 풀고 나서 눌러 답을 맞춰 보세요. 어제보다 빨라졌으면 그걸로 충분해요</span></div><div class="warm"><button class="wcell" type="button" data-a="56"><div class="ex">7 × 8 =</div><div class="av hide">?</div></button><button class="wcell" type="button" data-a="63"><div class="ex">9 × 7 =</div><div class="av hide">?</div></button><button class="wcell" type="button" data-a="144"><div class="ex">36 × 4 =</div><div class="av hide">?</div></button><button class="wcell" type="button" data-a="1000"><div class="ex">125 × 8 =</div><div class="av hide">?</div></button><button class="wcell" type="button" data-a="4200"><div class="ex">60 × 70 =</div><div class="av hide">?</div></button><button class="wcell" type="button" data-a="600"><div class="ex">24 × 25 =</div><div class="av hide">?</div></button><button class="wcell" type="button" data-a="72"><div class="ex">8 × 9 =</div><div class="av hide">?</div></button><button class="wcell" type="button" data-a="852"><div class="ex">213 × 4 =</div><div class="av hide">?</div></button></div>
+</section>
+
+<section>
+  <h2><span class="ic">🪜</span>같이 풀어 보기 <small>한 단계씩 눌러서</small></h2>
+  <p class="lead">답을 먼저 보지 말고, 다음 단계를 짐작해 보고 눌러요.</p>
+  <div class="ex" data-ex><div class="q">2 <span class="fr"><b>3</b><i>7</i></span> + 1 <span class="fr"><b>5</b><i>7</i></span> 은 얼마일까요?</div><ol><li class="hidden">자연수끼리 — 2 + 1 = 3</li><li class="hidden">분수끼리 — <span class="fr"><b>3</b><i>7</i></span> + <span class="fr"><b>5</b><i>7</i></span> = <span class="fr"><b>8</b><i>7</i></span></li><li class="hidden"><span class="fr"><b>8</b><i>7</i></span> 은 1 <span class="fr"><b>1</b><i>7</i></span> 이니 1을 올려 3 + 1 = 4, 남은 분수는 <span class="fr"><b>1</b><i>7</i></span></li></ol><div class="ans hidden">답 &nbsp;<b>4 <span class="fr"><b>1</b><i>7</i></span></b></div><button class="btn go" type="button" data-next style="margin-top:12px">한 단계 보기 →</button></div><div class="ex" data-ex><div class="q">리본이 3 <span class="fr"><b>1</b><i>9</i></span> m 있었어요. 그중 1 <span class="fr"><b>5</b><i>9</i></span> m 를 썼어요. 남은 리본은 몇 m 일까요?</div><ol><li class="hidden"><span class="fr"><b>1</b><i>9</i></span> 에서 <span class="fr"><b>5</b><i>9</i></span> 를 뺄 수 없으니 3에서 1을 빌려요 — 3 <span class="fr"><b>1</b><i>9</i></span> = 2 <span class="fr"><b>10</b><i>9</i></span></li><li class="hidden">자연수끼리 — 2 - 1 = 1</li><li class="hidden">분수끼리 — <span class="fr"><b>10</b><i>9</i></span> - <span class="fr"><b>5</b><i>9</i></span> = <span class="fr"><b>5</b><i>9</i></span></li></ol><div class="ans hidden">답 &nbsp;<b>1 <span class="fr"><b>5</b><i>9</i></span> m</b></div><button class="btn go" type="button" data-next style="margin-top:12px">한 단계 보기 →</button></div>
+</section>
+
+<section>
+  <h2><span class="ic">✋</span>분수막대를 칠해 보기 <small>분모를 바꾸면 한 조각의 크기가 달라져요</small></h2>
+  <div class="play"><div class="steppers"><span class="lb">몇 조각으로 나눌까요</span><button class="step" type="button" data-frac="-">−</button><b id="fparts" style="font-size:22px;min-width:26px;display:inline-block">8</b><button class="step" type="button" data-frac="+">+</button></div><div class="target" id="ftarget"></div><div class="pbar" id="pbar"></div><div class="readout" id="fread"></div><div class="hintline" id="fhint"></div><button class="btn go" type="button" id="fnew" style="margin-top:12px">다른 문제 주세요</button></div>
+</section>
+
+<section class="qz">
+  <h2><span class="ic">✅</span>확인 퀴즈 <small>틀려도 괜찮아요, 왜 그런지 알려줄게요</small></h2>
+  <div class="item" data-a="3"><div class="ask">1 <span class="fr"><b>2</b><i>5</i></span> 를 가분수로 은(는) 무엇일까요?</div><div class="opts"><button class="opt" type="button">2 <span class="fr"><b>1</b><i>4</i></span></button><button class="opt" type="button"><span class="fr"><b>7</b><i>9</i></span></button><button class="opt" type="button"><span class="fr"><b>7</b><i>8</i></span></button><button class="opt" type="button"><span class="fr"><b>7</b><i>5</i></span></button></div><div class="why hidden">1 <span class="fr"><b>2</b><i>5</i></span> 를 가분수로 → <span class="fr"><b>7</b><i>5</i></span></div></div><div class="item" data-a="1"><div class="ask"><span class="fr"><b>9</b><i>4</i></span> 를 대분수로 은(는) 무엇일까요?</div><div class="opts"><button class="opt" type="button"><span class="fr"><b>7</b><i>9</i></span></button><button class="opt" type="button">2 <span class="fr"><b>1</b><i>4</i></span></button><button class="opt" type="button"><span class="fr"><b>7</b><i>5</i></span></button><button class="opt" type="button"><span class="fr"><b>7</b><i>8</i></span></button></div><div class="why hidden"><span class="fr"><b>9</b><i>4</i></span> 를 대분수로 → 2 <span class="fr"><b>1</b><i>4</i></span></div></div><div class="item" data-a="3"><div class="ask"><span class="fr"><b>3</b><i>8</i></span> + <span class="fr"><b>4</b><i>8</i></span> 은(는) 무엇일까요?</div><div class="opts"><button class="opt" type="button"><span class="fr"><b>7</b><i>5</i></span></button><button class="opt" type="button"><span class="fr"><b>7</b><i>9</i></span></button><button class="opt" type="button">2 <span class="fr"><b>1</b><i>4</i></span></button><button class="opt" type="button"><span class="fr"><b>7</b><i>8</i></span></button></div><div class="why hidden"><span class="fr"><b>3</b><i>8</i></span> + <span class="fr"><b>4</b><i>8</i></span> → <span class="fr"><b>7</b><i>8</i></span></div></div><div class="item" data-a="1"><div class="ask"><span class="fr"><b>5</b><i>8</i></span> + <span class="fr"><b>2</b><i>8</i></span> = <span class="fr"><b>7</b><i>16</i></span> 입니다.</div><div class="opts"><button class="opt" type="button">O — 맞아요</button><button class="opt" type="button">X — 틀려요</button></div><div class="why hidden">분모끼리는 더하지 않아요. <span class="fr"><b>7</b><i>8</i></span> 입니다.</div></div><div class="item" data-a="0"><div class="ask"><span class="fr"><b>7</b><i>7</i></span> 은 1과 같습니다.</div><div class="opts"><button class="opt" type="button">O — 맞아요</button><button class="opt" type="button">X — 틀려요</button></div><div class="why hidden">7칸을 다 가면 1이에요. 맞아요.</div></div><div class="item" data-a="0"><div class="ask">2 <span class="fr"><b>1</b><i>4</i></span> 를 가분수로 바꾸면 <span class="fr"><b>9</b><i>4</i></span> 입니다.</div><div class="opts"><button class="opt" type="button">O — 맞아요</button><button class="opt" type="button">X — 틀려요</button></div><div class="why hidden">2 × 4 = 8, 8 + 1 = 9. 분모는 그대로 4. 맞아요.</div></div>
+  <div class="score hidden" id="score"></div>
+</section>
+
+<section class="close">
+  <p>여기까지 했으면 이제 <b>연필</b>을 쥘 차례예요.<br>
+  종이에 뽑아서 풀면 오늘 것이 진짜로 남아요.</p>
+  <a class="btn stamp" href="../print/unit15.html">🖨 A4 문제지 뽑으러 가기</a>
+  &nbsp;
+  <a class="btn" href="../index.html">🗺 지도로 돌아가기</a>
+</section>
+</div>
+
+<script>
+/* ---------- 곱셈 준비운동 ---------- */
+(function(){
+  var t0=null, iv=null, cl=document.getElementById('clock');
+  function tick(){ cl.textContent=((Date.now()-t0)/1000).toFixed(1)+'초'; }
+  document.getElementById('tstart').addEventListener('click',function(){
+    t0=Date.now(); clearInterval(iv); iv=setInterval(tick,100); tick();
+    document.querySelectorAll('.wcell').forEach(function(c){
+      c.classList.remove('on');
+      var a=c.querySelector('.av'); a.textContent='?'; a.classList.add('hide');
+    });
+  });
+  document.getElementById('tstop').addEventListener('click',function(){ clearInterval(iv); });
+  document.querySelectorAll('.wcell').forEach(function(c){
+    c.addEventListener('click',function(){
+      var a=c.querySelector('.av');
+      if(c.classList.toggle('on')){ a.textContent=c.dataset.a; a.classList.remove('hide'); }
+      else { a.textContent='?'; a.classList.add('hide'); }
+    });
+  });
+})();
+
+/* ---------- 풀이 한 단계씩 ---------- */
+document.querySelectorAll('[data-ex]').forEach(function(box){
+  var btn=box.querySelector('[data-next]');
+  btn.addEventListener('click',function(){
+    var next=box.querySelector('ol li.hidden');
+    if(next){ next.classList.remove('hidden');
+      if(!box.querySelector('ol li.hidden')) btn.textContent='답 보기 →';
+      return; }
+    box.querySelector('.ans').classList.remove('hidden');
+    btn.remove();
+  });
+});
+
+/* ---------- 직접 해 보기 : 분수막대 ---------- */
+(function(){
+  var bar=document.getElementById('pbar'); if(!bar) return;
+  var parts=8, on=[], want=0;
+  var elParts=document.getElementById('fparts'), read=document.getElementById('fread'),
+      hint=document.getElementById('fhint'), tgt=document.getElementById('ftarget');
+  function frac(a,b){ return '<span class="fr"><b>'+a+'</b><i>'+b+'</i></span>'; }
+  function newTarget(){ want = 1 + Math.floor(Math.random()*(parts-1)); paint(); }
+  function draw(){
+    bar.innerHTML='';
+    for(var i=0;i<parts;i++){
+      var s=document.createElement('span');
+      if(on[i]) s.className='on';
+      (function(k){ s.addEventListener('click',function(){ on[k]=!on[k]; draw(); paint(); }); })(i);
+      bar.appendChild(s);
+    }
+  }
+  function paint(){
+    var c=on.filter(Boolean).length;
+    elParts.textContent=parts;
+    tgt.innerHTML='칠해 볼 만큼 &nbsp;'+frac(want,parts);
+    read.innerHTML='지금 칠한 만큼 &nbsp;'+frac(c,parts);
+    if(c===0) hint.textContent='칸을 눌러서 칠해 보세요';
+    else if(c===want) hint.textContent='딱 맞았어요! 🎉';
+    else if(c===parts) hint.textContent='다 칠하면 1이에요 — '+parts+'칸이 모두 모였어요';
+    else hint.textContent = c<want ? (want-c)+'칸 더 칠하면 돼요' : (c-want)+'칸 지우면 돼요';
+  }
+  document.querySelectorAll('[data-frac]').forEach(function(b){
+    b.addEventListener('click',function(){
+      parts += (b.dataset.frac==='+' ? 1 : -1);
+      if(parts<2) parts=2; if(parts>12) parts=12;
+      on=new Array(parts).fill(false);
+      if(want>parts) want=parts;
+      draw(); paint();
+    });
+  });
+  document.getElementById('fnew').addEventListener('click',newTarget);
+  on=new Array(parts).fill(false); newTarget(); draw(); paint();
+})();
+
+/* ---------- 직접 해 보기 : 곱셈 배열 ---------- */
+(function(){
+  var box=document.getElementById('arr'); if(!box) return;
+  var r=4,c=6, read=document.getElementById('aread');
+  function draw(){
+    box.style.gridTemplateColumns='repeat('+c+',auto)';
+    box.innerHTML=new Array(r*c+1).join('<i></i>');
+    document.getElementById('arow').textContent=r;
+    document.getElementById('acol').textContent=c;
+    read.textContent=r+' × '+c+' = '+(r*c);
+  }
+  document.querySelectorAll('[data-arr]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.dataset.arr;
+      if(k==='r+'&&r<10) r++; if(k==='r-'&&r>1) r--;
+      if(k==='c+'&&c<12) c++; if(k==='c-'&&c>1) c--;
+      draw();
+    });
+  });
+  draw();
+})();
+
+/* ---------- 확인 퀴즈 ---------- */
+(function(){
+  var items=document.querySelectorAll('.qz .item'), done=0, good=0;
+  items.forEach(function(it){
+    var want=+it.dataset.a;
+    it.querySelectorAll('.opt').forEach(function(b,i){
+      b.addEventListener('click',function(){
+        if(it.dataset.done) return;
+        it.dataset.done='1'; done++;
+        if(i===want){ b.classList.add('ok'); good++; }
+        else { b.classList.add('no'); it.querySelectorAll('.opt')[want].classList.add('ok'); }
+        it.querySelectorAll('.opt').forEach(function(x){ x.disabled=true; });
+        it.querySelector('.why').classList.remove('hidden');
+        if(done===items.length){
+          var s=document.getElementById('score');
+          s.classList.remove('hidden');
+          s.innerHTML='<div><span class="big">'+good+'</span> / '+items.length+' 맞았어요</div>'+
+            '<div style="font-family:var(--f-hand);font-size:18px;margin-top:8px;color:var(--sub)">'+
+            (good===items.length ? '전부 맞았어요. 이제 종이로 가 볼까요?'
+             : '틀린 건 위에 왜 그런지 적혀 있어요. 한 번 읽고 종이로 가요') + '</div>';
+          s.scrollIntoView({behavior:'smooth',block:'nearest'});
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

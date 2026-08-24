@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부모용 목록 · 분수 마스터</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&display=swap');
+:root{
+  --paper:#E8F0F7; --grid:#D8E5F0; --ink:#2A3F55; --sub:#6B8299;
+  --stamp:#E0384F; --gold:#F2B632; --card:#FFFFFF; --line:#B9CDDD;
+  --leaf:#2F8F6B; --leaf-soft:#DEF0E8; --sky:#3F7FA8; --sky-soft:#E4EFF7;
+  --shadow:0 3px 0 rgba(42,63,85,.13);
+  --f-display:'Jua','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  --f-hand:'Gaegu','Malgun Gothic',cursive;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--f-display);color:var(--ink);
+  background:
+    linear-gradient(var(--grid) 1px,transparent 1px) 0 0/26px 26px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/26px 26px,
+    var(--paper);
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 18px 60px}
+header{text-align:center;margin-bottom:20px}
+header h1{margin:0;font-size:clamp(24px,5vw,34px);
+  text-shadow:2px 2px 0 #fff,4px 4px 0 var(--line)}
+header p{margin:8px 0 0;font-family:var(--f-hand);font-size:18px;color:var(--sub)}
+.btn{
+  font-family:var(--f-display);font-size:15px;cursor:pointer;text-decoration:none;
+  color:var(--ink);background:var(--card);border:2.5px solid var(--ink);
+  border-radius:11px;padding:6px 13px;box-shadow:0 3px 0 rgba(42,63,85,.16);
+  display:inline-block;margin:2px;
+}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(42,63,85,.16)}
+.btn.on{background:var(--stamp);color:#fff;border-color:var(--stamp)}
+.filters{text-align:center;margin-bottom:18px}
+table{width:100%;border-collapse:separate;border-spacing:0 8px}
+th{font-size:14px;color:var(--sub);text-align:left;padding:0 12px 4px;font-weight:400}
+td{background:var(--card);border-top:2.5px solid var(--line);border-bottom:2.5px solid var(--line);
+  padding:11px 12px;vertical-align:top}
+tr td:first-child{border-left:2.5px solid var(--line);border-radius:14px 0 0 14px}
+tr td:last-child{border-right:2.5px solid var(--line);border-radius:0 14px 14px 0}
+tr.done td{background:#FDF0F2;border-color:var(--stamp)}
+tr.doing td{background:#FFFBEB;border-color:var(--gold)}
+.no{font-size:15px;color:var(--sub);white-space:nowrap}
+.nm{font-size:17px}
+.sub{font-family:var(--f-hand);font-size:15px;color:var(--sub)}
+.zone{font-size:13px;color:var(--sky);white-space:nowrap}
+.trap{font-size:14px;line-height:1.55;color:#7a5b1f;max-width:420px}
+.trap b{color:var(--stamp)}
+.st{font-size:14px;white-space:nowrap}
+.when{font-size:14px;color:var(--sub);white-space:nowrap}
+.go{white-space:nowrap}
+.go a{font-size:13px;padding:4px 9px;border-width:2px}
+@media (max-width:760px){
+  table,thead,tbody,tr,td,th{display:block}
+  thead{display:none}
+  tr{margin-bottom:10px}
+  td{border:0 !important;border-radius:0 !important;padding:3px 14px}
+  tr td:first-child{border-radius:14px 14px 0 0 !important;border-top:2.5px solid var(--line) !important;padding-top:11px}
+  tr td:last-child{border-radius:0 0 14px 14px !important;border-bottom:2.5px solid var(--line) !important;padding-bottom:11px}
+  tr td{border-left:2.5px solid var(--line) !important;border-right:2.5px solid var(--line) !important}
+  .trap{max-width:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>부모용 목록</h1>
+  <p>분수 마스터 · 15권 — 언제 했고, 어디가 함정인지</p>
+  <div style="margin-top:14px"><a class="btn" href="index.html">🗺 지도로</a></div>
+</header>
+
+<div class="filters">
+  <button class="btn on" data-f="all">전체</button>
+  <button class="btn" data-f="done">완료</button>
+  <button class="btn" data-f="doing">학습 중</button>
+  <button class="btn" data-f="todo">아직</button>
+</div>
+
+<table>
+  <thead><tr>
+    <th>권</th><th>제목</th><th>구역</th><th>오늘의 함정 (정답지에서)</th>
+    <th>상태</th><th>학습일</th><th>열기</th>
+  </tr></thead>
+  <tbody>
+    <tr class="todo">
+      <td class="no">1권</td>
+      <td><div class="nm">몇십·몇백 곱하기</div><div class="sub">0을 붙이는 곱셈</div></td>
+      <td class="zone">✖️ 곱셈 준비운동</td>
+      <td class="trap"><b>2번이 오늘의 핵심</b>입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit01.html">📖</a><a class="btn" href="print/unit01.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">2권</td>
+      <td><div class="nm">세 자리 × 한 자리</div><div class="sub">올림이 있는 곱셈</div></td>
+      <td class="zone">✖️ 곱셈 준비운동</td>
+      <td class="trap"><b>3번이 오늘의 함정</b>입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit02.html">📖</a><a class="btn" href="print/unit02.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">3권</td>
+      <td><div class="nm">두 자리 × 두 자리</div><div class="sub">두 번 곱해서 더하기</div></td>
+      <td class="zone">✖️ 곱셈 준비운동</td>
+      <td class="trap"><b>3번이 오늘의 핵심</b>입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit03.html">📖</a><a class="btn" href="print/unit03.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">4권</td>
+      <td><div class="nm">세 자리 × 두 자리</div><div class="sub">곱셈의 완성</div></td>
+      <td class="zone">✖️ 곱셈 준비운동</td>
+      <td class="trap">5번을 눈여겨봐 주세요.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit04.html">📖</a><a class="btn" href="print/unit04.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">5권</td>
+      <td><div class="nm">분수 읽고 쓰기</div><div class="sub">전체와 부분</div></td>
+      <td class="zone">🍕 분수 첫걸음</td>
+      <td class="trap"><b>4번이 오늘의 핵심</b>입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit05.html">📖</a><a class="btn" href="print/unit05.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">6권</td>
+      <td><div class="nm">수직선 위의 분수</div><div class="sub">분수도 수다</div></td>
+      <td class="zone">🍕 분수 첫걸음</td>
+      <td class="trap"><b>5번을 특히 봐 주세요.</b> "4/4 는 분수니까 1보다</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit06.html">📖</a><a class="btn" href="print/unit06.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">7권</td>
+      <td><div class="nm">전체의 얼마</div><div class="sub">분수만큼 구하기</div></td>
+      <td class="zone">🍕 분수 첫걸음</td>
+      <td class="trap"><b>2번이 오늘의 핵심</b>입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit07.html">📖</a><a class="btn" href="print/unit07.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">8권</td>
+      <td><div class="nm">진분수·가분수·대분수</div><div class="sub">1을 넘느냐 아니냐</div></td>
+      <td class="zone">🧩 분수의 종류</td>
+      <td class="trap"><b>5번이 오늘의 함정</b>입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit08.html">📖</a><a class="btn" href="print/unit08.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">9권</td>
+      <td><div class="nm">대분수 ↔ 가분수</div><div class="sub">곱하고 더하기</div></td>
+      <td class="zone">🧩 분수의 종류</td>
+      <td class="trap"><b>2번이 오늘의 핵심</b>입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit09.html">📖</a><a class="btn" href="print/unit09.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">10권</td>
+      <td><div class="nm">분수의 크기 비교</div><div class="sub">어느 쪽이 클까</div></td>
+      <td class="zone">🧩 분수의 종류</td>
+      <td class="trap"><b>2번이 초등 분수에서 가장 흔한 오해</b>입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit10.html">📖</a><a class="btn" href="print/unit10.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">11권</td>
+      <td><div class="nm">분수의 덧셈</div><div class="sub">분모는 그대로</div></td>
+      <td class="zone">➕ 분수의 덧셈과 뺄셈</td>
+      <td class="trap"><b>2번이 이 단원 최대의 오답</b>입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit11.html">📖</a><a class="btn" href="print/unit11.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">12권</td>
+      <td><div class="nm">분수의 뺄셈</div><div class="sub">분자끼리만 빼기</div></td>
+      <td class="zone">➕ 분수의 덧셈과 뺄셈</td>
+      <td class="trap"><b>5번을 눈여겨봐 주세요.</b> 덧셈은 순서를 바꿔도 되는데 뺄셈은 안 됩니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit12.html">📖</a><a class="btn" href="print/unit12.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">13권</td>
+      <td><div class="nm">대분수의 덧셈</div><div class="sub">받아올림이 있는</div></td>
+      <td class="zone">➕ 분수의 덧셈과 뺄셈</td>
+      <td class="trap"><b>2번이 오늘의 핵심</b>입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit13.html">📖</a><a class="btn" href="print/unit13.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">14권</td>
+      <td><div class="nm">대분수의 뺄셈</div><div class="sub">받아내림이 있는</div></td>
+      <td class="zone">➕ 분수의 덧셈과 뺄셈</td>
+      <td class="trap"><b>5번이 오늘의 함정</b>입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit14.html">📖</a><a class="btn" href="print/unit14.html">🖨</a></td>
+    </tr>
+    <tr class="todo">
+      <td class="no">15권</td>
+      <td><div class="nm">분수 마스터 도전</div><div class="sub">지금까지 배운 것 전부</div></td>
+      <td class="zone">➕ 분수의 덧셈과 뺄셈</td>
+      <td class="trap">다섯 문항이 각각 다른 권의 함정입니다.</td>
+      <td class="st">아직</td>
+      <td class="when">— </td>
+      <td class="go"><a class="btn" href="learn/unit15.html">📖</a><a class="btn" href="print/unit15.html">🖨</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="sub" style="text-align:center;margin-top:26px">
+  학습일과 걸린 시간은 <code>units.json</code> 에 적어 두면 여기에 나옵니다.<br>
+  아이가 지도에서 찍은 도장은 그 기기에만 남으니, 지도 아래 「진도 복사하기」로 옮겨 적으세요.
+</p>
+</div>
+<script>
+document.querySelectorAll('[data-f]').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('[data-f]').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    var f = b.dataset.f;
+    document.querySelectorAll('tbody tr').forEach(function(tr){
+      tr.style.display = (f === 'all' || tr.className === f) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
