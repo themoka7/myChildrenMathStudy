@@ -62,7 +62,7 @@ tr td:last-child{border-right:2.5px solid var(--line);border-radius:0 14px 14px 
 tr.done td{background:#FDF0F2;border-color:var(--stamp)}
 tr.doing td{background:#FFFBEB;border-color:var(--gold)}
 .no{font-size:15px;color:var(--sub);white-space:nowrap}
-.nm{font-size:17px}
+.nm{font-size:17px;word-break:keep-all}
 .sub{font-family:var(--f-hand);font-size:15px;color:var(--sub)}
 .zone{font-size:13px;color:var(--sky);white-space:nowrap}
 .trap{font-size:14px;line-height:1.55;color:#7a5b1f;max-width:420px}
@@ -109,8 +109,19 @@ def trap_of(n):
     if not os.path.exists(p):
         return ''
     note = (json.load(open(p, encoding='utf-8')).get('notes') or {}).get('tf', '')
-    first = re.split(r'(?<=[.다요])\s', note.strip())
-    frag = first[0] if first else ''
+    # 문장 끝 바로 뒤에 </b> 가 붙어 있는 경우가 흔하다. 그걸 감안하지 않고
+    # 자르면 문장 끝을 못 찾고 다음 문장 한가운데서 끊긴다.
+    # 첫 문장은 "2번이 오늘의 핵심입니다." 처럼 짧고 알맹이가 없는 경우가
+    # 많다. 알맹이는 그다음 문장에 있으니, 짧으면 한 문장 더 가져온다.
+    rest, parts = note.strip(), []
+    while rest and sum(len(x) for x in parts) < 46:
+        m = re.match(r'(.*?[.요다](?:</b>)?)(?:\s+|$)', rest, re.S)
+        if not m:
+            parts.append(rest)
+            break
+        parts.append(m.group(1))
+        rest = rest[m.end():]
+    frag = ' '.join(parts)
     # 문장 단위로 잘라 오는 것이라 <b> 가 반쪽만 딸려 올 수 있다. 그대로 두면
     # 그 뒤 표 전체가 굵게 나온다 — 잘린 태그는 여기서 닫아 준다.
     return frag + '</b>' * (frag.count('<b>') - frag.count('</b>'))
